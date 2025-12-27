@@ -1,0 +1,161 @@
+/*Declare a float variable and a pointer to it. Use the pointer to modify
+the value of the variable*/
+
+#include<stdio.h>
+int main()
+{
+    float num=9.87,n;
+    float *ptr;
+    ptr = &num;
+    printf("Value of number: %f\n", num);
+    printf("Address of number: %p\n", &num);
+    printf("Value stored in pointer ptr: %p\n", ptr);
+    printf("Value pointed to by ptr: %f\n", *ptr);
+    printf("Enter the value to be modified: ");
+    scanf("%f",&n);
+    *ptr=n;
+    printf("New value of number after modification: %f\n", n);
+    printf("Address of new number: %p\n", &n);
+    printf("new Value stored in pointer ptr: %p\n", ptr);
+    printf("new Value pointed to by ptr: %f\n", *ptr);
+    return 0;
+}
+
+------------------------------------------------------------------------------------------------------
+
+//Write a program to print the address of three different variables.
+#include<stdio.h>
+int main()
+{
+    int a,b,c;
+    int *ptr;
+    ptr = &a,&b,&c;
+    printf("Enter the value of first number: ");
+    scanf("%d",&a);
+    *ptr=a;
+    printf("Enter the value of second number: ");
+    scanf("%d",&b);
+    *ptr=b;
+    printf("Enter the value of third number: ");
+    scanf("%d",&c);
+    *ptr=c;
+    printf("\nAddress of first number is: %p",&a);
+    printf("\nAddress of second number is: %p",&b);
+    printf("\nAddress of third number is: %p",&c);
+    return 0;
+}
+------------------------------------------------------------------------------------------------------
+
+//Write a program to swap two integers using pointers.
+#include<stdio.h>
+void swap(int *a, int *b)
+{
+    int temp;
+    temp =*a;
+    *a=*b;
+    *b=temp;
+}
+int main()
+{
+    int a,b;
+    printf("Enter 2 numbers: ");
+    scanf("%d %d",&a,&b);
+    printf("Before swap: a=%d b=%d ",a,b);
+    swap(&a,&b);
+    printf("\nAfter swap:  a=%d b=%d",a,b);
+    return 0;
+}
+------------------------------------------------------------------------------------------------------
+
+/*Write a program to iterate through an array using pointer arithmetic.
+• Modify the program to print the array in reverse order.*/
+
+/*Write a program to iterate through an array using pointer arithmetic.
+• Modify the program to print the array in reverse order.*/
+#include <stdio.h>
+
+int main() {
+    int arr[] = {1, 2, 3, 4};
+    int *ptr = arr;
+    int size = sizeof(arr) / sizeof(arr[0]);
+    int i;
+    
+    // Printing the array in order
+    printf("Array in order is: \n");
+    for (i = 0; i < size; i++) {
+        printf("%d ", *(ptr + i));
+    }
+
+    // Printing the array in reverse order
+    printf("\nArray in reverse order is: \n");
+    for (i = size - 1; i >= 0; i--) {
+        printf("%d ", *(ptr + i));
+    }
+
+    return 0;
+}
+------------------------------------------------------------------------------------------------------
+
+/*Write a program to find the sum of all elements in an array using
+pointers
+-> Implement a program to copy the elements of one array to another
+using pointers.*/
+#include<stdio.h>
+int main()
+{
+   int arr[20]={1,2,3,4},i,sum=0,n;
+   int *ptr=arr;
+   printf("Enter the maximum of 20 numbers which you want to add: ");
+   scanf("%d",&n);
+   if (n > 20 || n <= 0) {
+        printf("Invalid input! Enter a number between 1 and 20.\n");
+        return 1; 
+    }
+    printf("\nEnter %d numbers:\n",n);
+    for (i = 0; i < n; i++) 
+    {
+        scanf("%d", ptr + i);  
+    }
+   for (i=0;i<n;i++)
+   {
+       sum=sum+*(ptr+i);
+   }
+   printf("Sum of given numbers is: %d",sum);
+   
+   int copy[n];
+   int *copy_ptr=copy;
+   for(int i=0;i<5;i++)
+   { 
+       *(copy_ptr +i) = *(ptr+i);
+   }
+   printf("\n----------------------------------");
+   printf("\nCopied array:\n");
+   for(int i=0;i<n;i++)
+  {
+      printf("%d\n",copy[i]);
+      
+  }
+   return 0;
+}
+------------------------------------------------------------------------------------------------------
+
+
+// increment value using function- passing by reference
+#include<stdio.h>
+
+    void inc(int *n)
+    {
+        (*n)++;
+    }
+int main()
+{
+    int a;
+    printf("Enter a value to increment: ");
+    scanf("%d",&a);
+    inc(&a);
+    printf("Incremented value is: %d",a);
+    return 0;
+}
+------------------------------------------------------------------------------------------------------
+
+		
